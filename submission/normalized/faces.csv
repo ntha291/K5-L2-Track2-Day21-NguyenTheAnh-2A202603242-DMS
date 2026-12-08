@@ -1,0 +1,5 @@
+clip_id,source_frame,image_name,face_uid,role,group_id,x1,y1,x2,y2,width,height,n_boxes,task_id,source_object_id
+g03-c2,120,g03-c2_f00120.png,g03-c2-drv,driver,1,220.0,199.0,420.0,385.0,640,480,1,50,0:6
+g03-c2,216,g03-c2_f00216.png,g03-c2-drv,driver,2,220.0,199.0,420.0,385.0,640,480,1,50,1:0
+g03-c2,261,g03-c2_f00261.png,g03-c2-drv,driver,3,219.0,193.0,403.0,385.0,640,480,1,50,2:1
+g03-c2r,0,g03-c2r_lapa_11895262983_1.jpg,g03-c2r-drv,driver,4,213.3,226.5,537.9,585.7,698,780,1,50,3:7

@@ -9,21 +9,19 @@
 
 | Thành phần | Phiên bản | Ghi chú |
 |---|---|---|
-| CVAT | `2.75.0` | Kiểm tra lại đúng phiên bản CVAT chạy thực tế trên máy trước khi chốt nộp |
+| CVAT | `2.74.1` | Chạy cục bộ qua Docker (`http://localhost:8080`) |
 | Toolkit `dms_lab` | `1.1.0` | Theo `pyproject.toml` |
 | Guideline | `dms-lab-v1.1` | Theo `config/lab.yaml` (`config/taxonomy.v1.1.yaml`, `config/skeleton50.yaml`) |
-| Python | `3.11` | Cập nhật đúng phiên bản Python thực tế đã chạy trên máy |
+| Python | `3.12.10` | Môi trường `.venv` Windows PowerShell |
 
 ## 2. Phân công công việc & bảng đóng góp
 
-> Lưu ý trước khi chốt nộp: cập nhật thêm số liệu thực tế (số flag đã xem/sửa, kết quả phân xử) vào cột **Đóng góp** để khớp hoàn toàn với `submission/report.md` và `submission/qc/review_log.csv`.
-
 | Thành viên | Vai trò | Đóng góp |
 |---|---|---|
-| Nguyễn Thế Anh (Nhóm trưởng) | Annotator A (`c1`) + Data Engineer / QC & Nộp bài | - Gán nhãn clip `c1` (`--clips c1`: video `face_state`/events + 4 ảnh landmark gồm 3 ảnh tổng hợp và 1 ảnh thật LaPa quay nghiêng), tự kiểm trước khi xuất, sửa các lỗi đã xác nhận trên `c1` ở vòng `after`.<br>- Làm sạch PII (`<owner>`/`<assignee>`) trong các ZIP export, gom đủ 6 ZIP `before`, 6 ZIP `after`, 2 ZIP `overlap` (`-r2`); chạy `normalize`, `check`, `compare --intersect`; lập `qc/qc_input_before.yaml` & `qc/qc_input_after.yaml`, chạy `dms_lab qc` tạo `qc/qc_summary.json` và khởi tạo `qc/qc_form.csv`.<br>- Quản lý fork public GitHub, gom `submission/`, kiểm tra không lẫn ảnh/video/`.env`/PII, commit, push, gắn tag `day21-submission` và nộp link trên LMS. |
-| Nguyễn Quốc Hưng | Annotator B (`c2`) + Reviewer / Adjudicator | - Gán nhãn clip `c2` (`--clips c2`: video `face_state`/events + 4 ảnh landmark gồm 3 ảnh tổng hợp và 1 ảnh thật LaPa bị che), tự kiểm trước khi xuất, sửa các lỗi đã xác nhận trên `c2` ở vòng `after`.<br>- Mở `reports/before/report.html`, kiểm tra các flag và ghi `qc/review_log.csv` (tối thiểu 3 flag khác nhau có đủ `status`, `decision`, `evidence_ref`).<br>- Điều phối sửa lỗi với từng chủ clip, phân xử bất đồng khách quan trên `c1` giữa Nguyễn Thế Anh (`c1`) và Trần Minh Quang (`c1-r2`), điền phiếu `qc/qc_form.csv`. |
-| Nguyễn Hoàng Nhân | Annotator C (`c3`) + Report & Documentation | - Gán nhãn clip `c3` (`--clips c3`: video `face_state`/events + 4 ảnh landmark gồm 3 ảnh tổng hợp và 1 ảnh thật LaPa há miệng/biểu cảm mạnh), tự kiểm trước khi xuất, sửa các lỗi đã xác nhận trên `c3` ở vòng `after`.<br>- Viết `submission/report.md` (1–2 trang: phân tích ca khó, số liệu trước/sau theo từng tầng, kết quả đồng thuận & cách phân xử, phân tích hạn chế của dữ liệu/quy trình).<br>- Rà soát và cập nhật hoàn chỉnh `submission/README.md` trước khi chốt nộp. |
-| Trần Minh Quang | Annotator độc lập (`c1 -r2`) + Hỗ trợ Review / QC | - Gán **độc lập** clip `c1` và 3 ảnh landmark tổng hợp của `c1` (`--clips c1 --replica 2`), tuyệt đối không xem bản gán `c1` của Nguyễn Thế Anh cho tới khi xuất xong 2 ZIP `-r2`.<br>- Xuất `exports/overlap` (`--replica 2`), làm sạch PII trong ZIP và gửi cho Data Engineer chạy `compare --intersect`.<br>- Phối hợp đối chiếu bất đồng `c1` với Reviewer & Annotator A, hỗ trợ hoàn thiện `qc/qc_form.csv` và kiểm tra chéo danh mục tệp trong `submission/` trước khi gắn tag. |
+| Nguyễn Thế Anh (Nhóm trưởng) | Annotator A (`c1`) + Data Engineer / QC & Nộp bài | - Gán nhãn `c1` (`480` frame state + `4` ảnh landmark gồm `3` tổng hợp và `1` ảnh thật LaPa quay nghiêng `g03-c1r`).<br>- Làm sạch PII (`<owner>`/`<assignee>`) trong `6/8` ZIP export; gom đủ `6` ZIP `before`, `6` ZIP `after`, `2` ZIP `overlap`; chạy `normalize`, `check`, `compare --intersect` (`qc/agreement.json`), `dms_lab qc` (`qc/qc_summary.json` = `Hold`).<br>- Gom `submission/`, kiểm tra sạch media/PII/secrets, commit, push và gắn tag `day21-submission` lên fork public. |
+| Nguyễn Quốc Hưng | Annotator B (`c2`) + Reviewer / Adjudicator | - Gán nhãn chuẩn xác `c2` (`480` frame state, `1` event, `4` box `face` + `28` cụm skeleton đúng group trên `4` ảnh gồm ảnh thật LaPa đeo kính râm `g03-c2r`; `0` lỗi hệ thống).<br>- Review toàn bộ `11/11` flag trong `reports/before/issues.csv` và lập `qc/review_log.csv` (xác nhận `BAD_FRAME_MAP`, `BAD_GROUP` là `confirmed`; `VISIBILITY_MIN` trên `g03-c2r` là `false_positive`).<br>- Điền đầy đủ `54/54` dòng phiếu `qc/qc_form.csv`. |
+| Nguyễn Hoàng Nhân | Annotator C (`c3`) + Report & Documentation | - Gán nhãn `c3` (`480` frame state + `4` ảnh landmark gồm `3` tổng hợp và `1` ảnh thật LaPa biểu cảm mạnh `g03-c3r`).<br>- Tổng hợp số liệu trước/sau theo từng tầng, phân tích ca khó, đối chiếu đồng thuận, quyết định `Hold` và hạn chế trong `submission/report.md` và `submission/README.md`. |
+| Trần Minh Quang | Annotator độc lập (`c1 -r2`) + Hỗ trợ Review / QC | - Gán **độc lập** `c1 -r2` (`480` frame state, `4` event, `3` box `face` + `21` cụm skeleton / `150` điểm trên `3` ảnh tổng hợp `c1`, xuất đúng mức Task).<br>- Phối hợp đối chiếu số liệu `qc/agreement.json`, rà soát danh mục tệp `submission/` theo `SUBMISSION.md`. |
 
 ## 3. Lộ trình thực hiện & bàn giao theo mốc
 

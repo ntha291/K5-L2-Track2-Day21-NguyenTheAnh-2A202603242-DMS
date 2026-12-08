@@ -1,0 +1,208 @@
+{
+  "clips": {
+    "g03-c2": {
+      "frames": 480,
+      "observed": 469,
+      "exports": [
+        "day21-g03-state-g03-c2.zip!annotations.xml"
+      ],
+      "task_id": 49,
+      "segments": [
+        [
+          51,
+          0,
+          479
+        ]
+      ],
+      "driver_id": "drv-g03",
+      "modality": "simulated_gray",
+      "scenario_tags": "distraction"
+    }
+  },
+  "image_tasks": [
+    {
+      "source": "day21-g03-landmark-g03-c1.zip!annotations.xml",
+      "task_id": null,
+      "job_id": 13,
+      "segments": [
+        [
+          13,
+          0,
+          3
+        ]
+      ],
+      "images": 4
+    },
+    {
+      "source": "day21-g03-landmark-g03-c2.zip!annotations.xml",
+      "task_id": 50,
+      "job_id": null,
+      "segments": [
+        [
+          52,
+          0,
+          3
+        ]
+      ],
+      "images": 4
+    },
+    {
+      "source": "day21-g03-landmark-g03-c3.zip!annotations.xml",
+      "task_id": null,
+      "job_id": 19,
+      "segments": [
+        [
+          19,
+          0,
+          3
+        ]
+      ],
+      "images": 4
+    }
+  ],
+  "tool": "dms_lab 1.1.0",
+  "guideline_version": "dms-lab-v1.1",
+  "config": "C:\\Users\\DELL\\Documents\\AI20k\\K5-Track2-Day21-DMS\\config\\lab.yaml",
+  "schema_sha256": {
+    "taxonomy": "8479d7c145e683ff9c68848854a6c9dd02a03fb5d264261198bdc99b91d89ae4",
+    "skeleton": "30bd53afe26e0d5a561c78eadfc644ae2260d55d114206274db8500d66629d52"
+  },
+  "manifest_dir": "C:\\Users\\DELL\\Documents\\AI20k\\K5-Track2-Day21-DMS\\data\\manifests",
+  "manifest_sha256": {
+    "clips.csv": "1cd8a9d3deb2aafb4f824fced733ccd016876136869fb5a1b53158a1823c6c28",
+    "frame_map.csv": "371c364ac531ec5f0fb8021ae2a113b95c12b81e9efdcb9a66b065297bac98e0",
+    "assignments.csv": ""
+  },
+  "inputs": [
+    {
+      "source": "day21-g03-landmark-g03-c1.zip!annotations.xml",
+      "sha256": "dcd245945ee4addc093b44af1d3dea271e46a863f3160edc39417818809cd603",
+      "kind": "images",
+      "task_id": null,
+      "job_id": 13,
+      "task_name": "",
+      "frames": [
+        0,
+        3
+      ]
+    },
+    {
+      "source": "day21-g03-landmark-g03-c2.zip!annotations.xml",
+      "sha256": "a7845cec4d155ba1981ba3654949cf1114683800fc69d3630b6578a7194e0f6c",
+      "kind": "images",
+      "task_id": 50,
+      "job_id": null,
+      "task_name": "day21-g03-landmark-g03-c2",
+      "frames": [
+        0,
+        3
+      ]
+    },
+    {
+      "source": "day21-g03-landmark-g03-c3.zip!annotations.xml",
+      "sha256": "57710942c2ef3681b10fc8d4bf937657c39e2d055cb2803d90f03fbb787ac49c",
+      "kind": "images",
+      "task_id": null,
+      "job_id": 19,
+      "task_name": "",
+      "frames": [
+        0,
+        3
+      ]
+    },
+    {
+      "source": "day21-g03-state-g03-c1.zip!annotations.xml",
+      "sha256": "532716e9a8eb7a33913cedbc4feaed2cd501eba453b25d716925ce9f8a152890",
+      "kind": "video",
+      "task_id": null,
+      "job_id": 11,
+      "task_name": "",
+      "frames": [
+        0,
+        479
+      ]
+    },
+    {
+      "source": "day21-g03-state-g03-c2.zip!annotations.xml",
+      "sha256": "ce554f664dc8134dc1b169fb6580c32d4049bae1947f87439beed484c29ddcc4",
+      "kind": "video",
+      "task_id": 49,
+      "job_id": null,
+      "task_name": "day21-g03-state-g03-c2",
+      "frames": [
+        0,
+        479
+      ]
+    },
+    {
+      "source": "day21-g03-state-g03-c3.zip!annotations.xml",
+      "sha256": "76e5ba3073324a9cf063df4cbe48600981ba0f862e21885b42e1abef7bdd8bdf",
+      "kind": "video",
+      "task_id": null,
+      "job_id": 18,
+      "task_name": "",
+      "frames": [
+        0,
+        479
+      ]
+    }
+  ],
+  "counts": {
+    "states": 480,
+    "events": 1,
+    "unknown": 1,
+    "landmarks": 556,
+    "faces": 4
+  },
+  "issues": [
+    {
+      "rule_id": "BAD_FRAME_MAP",
+      "severity": "blocker",
+      "clip_id": "",
+      "source_frame_start": "",
+      "source_frame_end": "",
+      "face_uid": "",
+      "point_id": "",
+      "field": "",
+      "observed": "task_id=None job_id=11 name=''",
+      "expected": "task/job listed in frame_map.csv or assignments.csv, or task name '<prefix>-state-<clip_id>'",
+      "evidence_ref": "day21-g03-state-g03-c1.zip!annotations.xml",
+      "job_id": "",
+      "review_url": "",
+      "status": "open",
+      "reviewer": "",
+      "decision": "",
+      "annotation_version": "",
+      "issue_id": "BAD_FRAME_MAP-fd37c43b48"
+    },
+    {
+      "rule_id": "BAD_FRAME_MAP",
+      "severity": "blocker",
+      "clip_id": "",
+      "source_frame_start": "",
+      "source_frame_end": "",
+      "face_uid": "",
+      "point_id": "",
+      "field": "",
+      "observed": "task_id=None job_id=18 name=''",
+      "expected": "task/job listed in frame_map.csv or assignments.csv, or task name '<prefix>-state-<clip_id>'",
+      "evidence_ref": "day21-g03-state-g03-c3.zip!annotations.xml",
+      "job_id": "",
+      "review_url": "",
+      "status": "open",
+      "reviewer": "",
+      "decision": "",
+      "annotation_version": "",
+      "issue_id": "BAD_FRAME_MAP-fd37c43b48"
+    }
+  ],
+  "blocked": true,
+  "raw_exports_modified": false,
+  "not_exported": {
+    "clips": [
+      "g03-c1",
+      "g03-c3"
+    ],
+    "images": []
+  }
+}
